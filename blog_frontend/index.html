@@ -1,0 +1,900 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>个人博客 | 工具收录</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+    <link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.1/css/all.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.1/css/v4-shims.min.css" rel="stylesheet">
+    <!-- 自定义Tailwind配置 -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#165DFF',
+                        secondary: '#36D399',
+                        dark: '#1E293B',
+                        light: '#F8FAFC'
+                    },
+                    fontFamily: {
+                        inter: ['Inter', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .content-auto {
+                content-visibility: auto;
+            }
+            .text-shadow {
+                text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            }
+            .card-hover {
+                transition: all 0.3s ease;
+            }
+            .card-hover:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 10px 25px -5px rgba(0,0,0,0.1), 0 10px 10px -5px rgba(0,0,0,0.04);
+            }
+        }
+    </style>
+</head>
+<body class="font-inter bg-gray-50 text-dark">
+    <!-- 导航栏 -->
+    <nav id="navbar" class="fixed w-full bg-white/90 backdrop-blur-sm shadow-sm z-50 transition-all duration-300">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <a href="#" class="text-2xl font-bold text-primary flex items-center">
+                <i class="fas fa-code mr-2"></i>
+                <span>TechBlog</span>
+            </a>
+            <!-- 桌面导航 -->
+            <div class="hidden md:flex space-x-8">
+                <a href="#home" class="font-medium hover:text-primary transition-colors">首页</a>
+                <a href="#blog" class="font-medium hover:text-primary transition-colors">博客</a>
+                <a href="#tools" class="font-medium hover:text-primary transition-colors">工具收录</a>
+                <a href="#notion" class="font-medium hover:text-primary transition-colors">Notion链接</a>
+                <a href="#about" class="font-medium hover:text-primary transition-colors">关于我</a>
+            </div>
+            <!-- 登录/注册按钮 -->
+            <div class="hidden md:flex items-center space-x-4">
+                <button id="loginBtn" class="px-4 py-2 rounded-md border border-primary text-primary hover:bg-primary/5 transition-colors">登录</button>
+                <button id="registerBtn" class="px-4 py-2 rounded-md bg-primary text-white hover:bg-primary/90 transition-colors">注册</button>
+            </div>
+            <!-- 移动端菜单按钮 -->
+            <button id="menuBtn" class="md:hidden text-dark focus:outline-none">
+                <i class="fas fa-bars text-xl"></i>
+            </button>
+        </div>
+        <!-- 移动端导航菜单 -->
+        <div id="mobileMenu" class="md:hidden hidden bg-white border-t">
+            <div class="container mx-auto px-4 py-3 flex flex-col space-y-3">
+                <a href="#home" class="font-medium py-2 hover:text-primary transition-colors">首页</a>
+                <a href="#blog" class="font-medium py-2 hover:text-primary transition-colors">博客</a>
+                <a href="#tools" class="font-medium py-2 hover:text-primary transition-colors">工具收录</a>
+                <a href="#notion" class="font-medium py-2 hover:text-primary transition-colors">Notion链接</a>
+                <a href="#about" class="font-medium py-2 hover:text-primary transition-colors">关于我</a>
+                <div class="flex space-x-4 pt-2 border-t">
+                    <button id="mobileLoginBtn" class="px-4 py-2 rounded-md border border-primary text-primary hover:bg-primary/5 transition-colors w-full">登录</button>
+                    <button id="mobileRegisterBtn" class="px-4 py-2 rounded-md bg-primary text-white hover:bg-primary/90 transition-colors w-full">注册</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 英雄区域 -->
+    <section id="home" class="pt-28 pb-16 md:pt-36 md:pb-24 bg-gradient-to-br from-primary/5 to-secondary/5">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row items-center">
+                <div class="md:w-1/2 mb-10 md:mb-0">
+                    <h1 class="text-[clamp(2rem,5vw,3.5rem)] font-bold leading-tight text-shadow mb-4">
+                        分享技术，<br>
+                        <span class="text-primary">记录成长</span>
+                    </h1>
+                    <p class="text-gray-600 text-lg mb-8 max-w-lg">
+                        一个集个人博客、工具收录、Notion链接于一体的技术分享平台，
+                        在这里你可以找到实用的技术文章和高效的工具推荐。
+                    </p>
+                    <div class="flex flex-wrap gap-4">
+                        <a href="#blog" class="px-6 py-3 rounded-md bg-primary text-white hover:bg-primary/90 transition-colors shadow-md hover:shadow-lg">
+                            查看博客
+                        </a>
+                        <a href="#tools" class="px-6 py-3 rounded-md border border-primary text-primary hover:bg-primary/5 transition-colors">
+                            发现工具
+                        </a>
+                    </div>
+                </div>
+                <div class="md:w-1/2">
+                    <img src="https://picsum.photos/800/600?random=1" alt="技术博客插图" class="rounded-xl shadow-xl w-full h-auto object-cover">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 博客区域 -->
+    <section id="blog" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-[clamp(1.5rem,3vw,2.5rem)] font-bold mb-3">最新博客</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">分享技术文章、学习心得和开发经验，记录我的成长历程</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- 博客卡片 1 -->
+                <div class="bg-gray-50 rounded-xl overflow-hidden shadow-md card-hover">
+                    <img src="https://picsum.photos/600/400?random=2" alt="博客封面" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <div class="flex items-center text-sm text-gray-500 mb-3">
+                            <span class="flex items-center"><i class="fas fa-calendar-alt mr-1"></i> 2026-03-15</span>
+                            <span class="mx-2">•</span>
+                            <span class="flex items-center"><i class="fas fa-folder-open mr-1"></i> 前端开发</span>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3 hover:text-primary transition-colors">
+                            <a href="blog-detail.html">Tailwind CSS v3 新特性详解与实战应用</a>
+                        </h3>
+                        <p class="text-gray-600 mb-4 line-clamp-3">
+                            Tailwind CSS v3 带来了许多激动人心的新特性，包括 Just-in-Time 模式、原生支持颜色自定义、字体优化等。本文将详细介绍这些新特性，并通过实战案例展示如何在项目中应用...
+                        </p>
+                        <a href="blog-detail.html" class="inline-flex items-center text-primary font-medium hover:underline">
+                            阅读更多 <i class="fas fa-arrow-right ml-1"></i>
+                        </a>
+                    </div>
+                </div>
+                <!-- 博客卡片 2 -->
+                <div class="bg-gray-50 rounded-xl overflow-hidden shadow-md card-hover">
+                    <img src="https://picsum.photos/600/400?random=3" alt="博客封面" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <div class="flex items-center text-sm text-gray-500 mb-3">
+                            <span class="flex items-center"><i class="fas fa-calendar-alt mr-1"></i> 2026-03-10</span>
+                            <span class="mx-2">•</span>
+                            <span class="flex items-center"><i class="fas fa-folder-open mr-1"></i> 后端开发</span>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3 hover:text-primary transition-colors">
+                            <a href="blog-detail.html">Flask 后端API开发最佳实践</a>
+                        </h3>
+                        <p class="text-gray-600 mb-4 line-clamp-3">
+                            Flask 是一个轻量级的Python Web框架，非常适合快速开发API。本文将介绍Flask开发中的最佳实践，包括路由设计、数据库操作、身份验证、错误处理、API文档生成等...
+                        </p>
+                        <a href="blog-detail.html" class="inline-flex items-center text-primary font-medium hover:underline">
+                            阅读更多 <i class="fas fa-arrow-right ml-1"></i>
+                        </a>
+                    </div>
+                </div>
+                <!-- 博客卡片 3 -->
+                <div class="bg-gray-50 rounded-xl overflow-hidden shadow-md card-hover">
+                    <img src="https://picsum.photos/600/400?random=4" alt="博客封面" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <div class="flex items-center text-sm text-gray-500 mb-3">
+                            <span class="flex items-center"><i class="fas fa-calendar-alt mr-1"></i> 2026-03-05</span>
+                            <span class="mx-2">•</span>
+                            <span class="flex items-center"><i class="fas fa-folder-open mr-1"></i> 工具推荐</span>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3 hover:text-primary transition-colors">
+                            <a href="blog-detail.html">10个提升开发效率的工具推荐</a>
+                        </h3>
+                        <p class="text-gray-600 mb-4 line-clamp-3">
+                            作为开发者，选择合适的工具可以大大提升开发效率。本文将推荐10个我常用的开发工具，包括代码编辑器、API测试工具、数据库管理工具、项目管理工具等...
+                        </p>
+                        <a href="blog-detail.html" class="inline-flex items-center text-primary font-medium hover:underline">
+                            阅读更多 <i class="fas fa-arrow-right ml-1"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="text-center mt-10">
+                <a href="#" class="inline-block px-6 py-3 rounded-md border border-primary text-primary hover:bg-primary/5 transition-colors">
+                    查看更多博客 <i class="fas fa-angle-right ml-1"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 工具收录区域 -->
+    <section id="tools" class="py-16 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-[clamp(1.5rem,3vw,2.5rem)] font-bold mb-3">工具收录</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">收录各类实用的在线工具，提升工作和学习效率</p>
+            </div>
+            <!-- 工具分类标签 -->
+            <div class="flex flex-wrap justify-center gap-3 mb-10">
+                <button class="tool-tag active px-4 py-2 rounded-full bg-primary text-white">全部</button>
+                <button class="tool-tag px-4 py-2 rounded-full bg-white hover:bg-gray-100 transition-colors">开发工具</button>
+                <button class="tool-tag px-4 py-2 rounded-full bg-white hover:bg-gray-100 transition-colors">设计工具</button>
+                <button class="tool-tag px-4 py-2 rounded-full bg-white hover:bg-gray-100 transition-colors">办公工具</button>
+                <button class="tool-tag px-4 py-2 rounded-full bg-white hover:bg-gray-100 transition-colors">学习工具</button>
+            </div>
+            <!-- 工具卡片网格 -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- 工具卡片 1 -->
+                <div class="bg-white rounded-xl overflow-hidden shadow-sm card-hover">
+                    <div class="p-5">
+                        <div class="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center mb-4">
+                            <i class="fas fa-code text-primary text-xl"></i>
+                        </div>
+                        <h3 class="text-lg font-bold mb-2">CodePen</h3>
+                        <p class="text-gray-600 text-sm mb-4">在线代码编辑工具，支持HTML、CSS、JavaScript实时预览</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-xs text-gray-500">开发工具</span>
+                            <a href="https://codepen.io" target="_blank" class="text-primary text-sm hover:underline">
+                                访问 <i class="fas fa-external-link-alt ml-1"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <!-- 工具卡片 2 -->
+                <div class="bg-white rounded-xl overflow-hidden shadow-sm card-hover">
+                    <div class="p-5">
+                        <div class="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center mb-4">
+                            <i class="fas fa-paint-brush text-primary text-xl"></i>
+                        </div>
+                        <h3 class="text-lg font-bold mb-2">Figma</h3>
+                        <p class="text-gray-600 text-sm mb-4">在线UI设计工具，支持团队协作和原型制作</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-xs text-gray-500">设计工具</span>
+                            <a href="https://figma.com" target="_blank" class="text-primary text-sm hover:underline">
+                                访问 <i class="fas fa-external-link-alt ml-1"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <!-- 工具卡片 3 -->
+                <div class="bg-white rounded-xl overflow-hidden shadow-sm card-hover">
+                    <div class="p-5">
+                        <div class="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center mb-4">
+                            <i class="fas fa-file-excel text-primary text-xl"></i>
+                        </div>
+                        <h3 class="text-lg font-bold mb-2">Notion</h3>
+                        <p class="text-gray-600 text-sm mb-4">全功能工作空间，支持笔记、任务管理、数据库等</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-xs text-gray-500">办公工具</span>
+                            <a href="https://notion.so" target="_blank" class="text-primary text-sm hover:underline">
+                                访问 <i class="fas fa-external-link-alt ml-1"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <!-- 工具卡片 4 -->
+                <div class="bg-white rounded-xl overflow-hidden shadow-sm card-hover">
+                    <div class="p-5">
+                        <div class="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center mb-4">
+                            <i class="fas fa-book text-primary text-xl"></i>
+                        </div>
+                        <h3 class="text-lg font-bold mb-2">Anki</h3>
+                        <p class="text-gray-600 text-sm mb-4">智能记忆卡片工具，利用间隔重复算法提升学习效率</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-xs text-gray-500">学习工具</span>
+                            <a href="https://ankiweb.net" target="_blank" class="text-primary text-sm hover:underline">
+                                访问 <i class="fas fa-external-link-alt ml-1"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <!-- 工具卡片 5 -->
+                <div class="bg-white rounded-xl overflow-hidden shadow-sm card-hover">
+                    <div class="p-5">
+                        <div class="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center mb-4">
+                            <i class="fas fa-search text-primary text-xl"></i>
+                        </div>
+                        <h3 class="text-lg font-bold mb-2">DevDocs</h3>
+                        <p class="text-gray-600 text-sm mb-4">开发者文档聚合工具，支持多种编程语言和框架的文档查询</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-xs text-gray-500">开发工具</span>
+                            <a href="https://devdocs.io" target="_blank" class="text-primary text-sm hover:underline">
+                                访问 <i class="fas fa-external-link-alt ml-1"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <!-- 工具卡片 6 -->
+                <div class="bg-white rounded-xl overflow-hidden shadow-sm card-hover">
+                    <div class="p-5">
+                        <div class="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center mb-4">
+                            <i class="fas fa-image text-primary text-xl"></i>
+                        </div>
+                        <h3 class="text-lg font-bold mb-2">Unsplash</h3>
+                        <p class="text-gray-600 text-sm mb-4">免费高质量图片库，提供大量可商用的高清图片</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-xs text-gray-500">设计工具</span>
+                            <a href="https://unsplash.com" target="_blank" class="text-primary text-sm hover:underline">
+                                访问 <i class="fas fa-external-link-alt ml-1"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <!-- 工具卡片 7 -->
+                <div class="bg-white rounded-xl overflow-hidden shadow-sm card-hover">
+                    <div class="p-5">
+                        <div class="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center mb-4">
+                            <i class="fas fa-chart-bar text-primary text-xl"></i>
+                        </div>
+                        <h3 class="text-lg font-bold mb-2">Trello</h3>
+                        <p class="text-gray-600 text-sm mb-4">项目管理工具，使用看板方式管理任务和项目进度</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-xs text-gray-500">办公工具</span>
+                            <a href="https://trello.com" target="_blank" class="text-primary text-sm hover:underline">
+                                访问 <i class="fas fa-external-link-alt ml-1"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <!-- 工具卡片 8 -->
+                <div class="bg-white rounded-xl overflow-hidden shadow-sm card-hover">
+                    <div class="p-5">
+                        <div class="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center mb-4">
+                            <i class="fas fa-language text-primary text-xl"></i>
+                        </div>
+                        <h3 class="text-lg font-bold mb-2">DeepL</h3>
+                        <p class="text-gray-600 text-sm mb-4">AI翻译工具，提供高质量的文本翻译服务</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-xs text-gray-500">学习工具</span>
+                            <a href="https://deepl.com" target="_blank" class="text-primary text-sm hover:underline">
+                                访问 <i class="fas fa-external-link-alt ml-1"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="text-center mt-10">
+                <a href="#" class="inline-block px-6 py-3 rounded-md border border-primary text-primary hover:bg-primary/5 transition-colors">
+                    查看更多工具 <i class="fas fa-angle-right ml-1"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Notion链接区域 -->
+    <section id="notion" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-[clamp(1.5rem,3vw,2.5rem)] font-bold mb-3">Notion 工作空间</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">我的Notion工作空间，包含知识库、任务管理、学习笔记等内容</p>
+            </div>
+            <div class="max-w-3xl mx-auto bg-gray-50 rounded-xl p-8 shadow-md">
+                <div class="flex flex-col md:flex-row items-center">
+                    <div class="md:w-1/3 mb-6 md:mb-0">
+                        <img src="https://picsum.photos/400/300?random=5" alt="Notion工作空间" class="rounded-lg shadow-md w-full h-auto">
+                    </div>
+                    <div class="md:w-2/3 md:pl-8">
+                        <h3 class="text-xl font-bold mb-3">我的Notion知识库</h3>
+                        <p class="text-gray-600 mb-6">
+                            这是我整理的Notion工作空间，包含技术知识库、学习笔记、项目管理、个人日程等内容，
+                            你可以点击下方链接访问我的Notion空间，查看更多详细内容。
+                        </p>
+                        <div class="flex flex-wrap gap-4">
+                            <a href="https://notion.so" target="_blank" class="px-6 py-3 rounded-md bg-primary text-white hover:bg-primary/90 transition-colors flex items-center">
+                                <i class="fas fa-external-link-alt mr-2"></i>
+                                访问Notion空间
+                            </a>
+                            <button id="copyNotionLink" class="px-6 py-3 rounded-md border border-primary text-primary hover:bg-primary/5 transition-colors flex items-center">
+                                <i class="fas fa-copy mr-2"></i>
+                                复制链接
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 评论区域 -->
+    <section id="comments" class="py-16 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-[clamp(1.5rem,3vw,2.5rem)] font-bold mb-3">评论区</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">分享你的想法和建议，欢迎交流讨论</p>
+            </div>
+            <div class="max-w-3xl mx-auto">
+                <!-- 评论输入区域 -->
+                <div class="bg-white rounded-xl p-6 shadow-md mb-8">
+                    <h3 class="text-lg font-bold mb-4">发表评论</h3>
+                    <div class="mb-4">
+                        <textarea id="commentInput" rows="4" class="w-full px-4 py-3 rounded-md border border-gray-300 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition-colors" placeholder="请输入你的评论..."></textarea>
+                    </div>
+                    <div class="flex justify-between items-center">
+                        <div class="text-sm text-gray-500">
+                            <span id="commentCount">你还可以发表 <span class="text-primary font-medium">2</span> 条评论</span>
+                        </div>
+                        <button id="submitComment" class="px-6 py-2 rounded-md bg-primary text-white hover:bg-primary/90 transition-colors">
+                            提交评论
+                        </button>
+                    </div>
+                </div>
+                <!-- 评论列表 -->
+                <div id="commentList" class="space-y-4">
+                    <!-- 评论项 1 -->
+                    <div class="bg-white rounded-xl p-6 shadow-sm">
+                        <div class="flex items-center mb-3">
+                            <div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center mr-3">
+                                <i class="fas fa-user text-primary"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold">访客</h4>
+                                <p class="text-sm text-gray-500">2026-03-15 10:30</p>
+                            </div>
+                        </div>
+                        <p class="text-gray-700">这个博客的工具收录很实用，尤其是DevDocs和Unsplash，已经加入我的收藏夹了！</p>
+                        <div class="mt-3 flex items-center text-sm text-gray-500">
+                            <button class="flex items-center hover:text-primary transition-colors">
+                                <i class="fas fa-thumbs-up mr-1"></i>
+                                <span>点赞 (12)</span>
+                            </button>
+                            <span class="mx-3">•</span>
+                            <button class="flex items-center hover:text-primary transition-colors">
+                                <i class="fas fa-reply mr-1"></i>
+                                <span>回复</span>
+                            </button>
+                        </div>
+                    </div>
+                    <!-- 评论项 2 -->
+                    <div class="bg-white rounded-xl p-6 shadow-sm">
+                        <div class="flex items-center mb-3">
+                            <div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center mr-3">
+                                <i class="fas fa-user text-primary"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold">开发者小明</h4>
+                                <p class="text-sm text-gray-500">2026-03-14 15:20</p>
+                            </div>
+                        </div>
+                        <p class="text-gray-700">Flask那篇文章写得很详细，解决了我在开发API时遇到的身份验证问题，感谢分享！</p>
+                        <div class="mt-3 flex items-center text-sm text-gray-500">
+                            <button class="flex items-center hover:text-primary transition-colors">
+                                <i class="fas fa-thumbs-up mr-1"></i>
+                                <span>点赞 (8)</span>
+                            </button>
+                            <span class="mx-3">•</span>
+                            <button class="flex items-center hover:text-primary transition-colors">
+                                <i class="fas fa-reply mr-1"></i>
+                                <span>回复</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 关于我区域 -->
+    <section id="about" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row items-center">
+                <div class="md:w-1/3 mb-8 md:mb-0">
+                    <div class="relative">
+                        <img src="https://picsum.photos/400/400?random=6" alt="个人头像" class="w-64 h-64 rounded-full object-cover shadow-xl mx-auto">
+                        <div class="absolute -bottom-3 -right-3 w-16 h-16 bg-primary rounded-full flex items-center justify-center shadow-lg">
+                            <i class="fas fa-code text-white text-2xl"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="md:w-2/3 md:pl-12">
+                    <h2 class="text-[clamp(1.5rem,3vw,2.5rem)] font-bold mb-4">关于我</h2>
+                    <p class="text-gray-600 mb-6">
+                        大家好，我是一名全栈开发者，热爱技术分享和开源社区。这个博客是我记录学习历程、分享技术经验的地方，
+                        同时也收录了我在工作和学习中使用到的实用工具。希望通过这个平台，能够帮助更多的开发者提升效率，
+                        共同成长。
+                    </p>
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-6">
+                        <div class="text-center">
+                            <div class="text-2xl font-bold text-primary mb-1">50+</div>
+                            <div class="text-sm text-gray-500">博客文章</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-2xl font-bold text-primary mb-1">100+</div>
+                            <div class="text-sm text-gray-500">工具收录</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-2xl font-bold text-primary mb-1">2k+</div>
+                            <div class="text-sm text-gray-500">访问量</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-2xl font-bold text-primary mb-1">500+</div>
+                            <div class="text-sm text-gray-500">关注者</div>
+                        </div>
+                    </div>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary hover:bg-primary hover:text-white transition-colors">
+                            <i class="fab fa-github"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary hover:bg-primary hover:text-white transition-colors">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary hover:bg-primary hover:text-white transition-colors">
+                            <i class="fab fa-linkedin"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary hover:bg-primary hover:text-white transition-colors">
+                            <i class="fab fa-weibo"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="bg-dark text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-xl font-bold mb-4 flex items-center">
+                        <i class="fas fa-code mr-2"></i>
+                        <span>TechBlog</span>
+                    </h3>
+                    <p class="text-gray-400 mb-4">
+                        分享技术，记录成长，一个集博客、工具收录、Notion链接于一体的技术平台
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                            <i class="fab fa-github"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                            <i class="fab fa-linkedin"></i>
+                        </a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4">快速链接</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#home" class="hover:text-white transition-colors">首页</a></li>
+                        <li><a href="#blog" class="hover:text-white transition-colors">博客</a></li>
+                        <li><a href="#tools" class="hover:text-white transition-colors">工具收录</a></li>
+                        <li><a href="#notion" class="hover:text-white transition-colors">Notion链接</a></li>
+                        <li><a href="#about" class="hover:text-white transition-colors">关于我</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4">工具分类</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" class="hover:text-white transition-colors">开发工具</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">设计工具</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">办公工具</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">学习工具</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">更多工具</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4">联系我</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li class="flex items-center">
+                            <i class="fas fa-envelope mr-2"></i>
+                            <span>contact@techblog.com</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-map-marker-alt mr-2"></i>
+                            <span>中国 北京</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-phone mr-2"></i>
+                            <span>+86 138 0013 8000</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 mt-8 pt-8 text-center text-gray-500">
+                <p>&copy; 2026 TechBlog. 保留所有权利。</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 登录模态框 -->
+    <div id="loginModal" class="fixed inset-0 bg-black/50 z-50 flex items-center justify-center hidden">
+        <div class="bg-white rounded-xl w-full max-w-md p-6 transform transition-all">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="text-xl font-bold">登录</h3>
+                <button id="closeLoginModal" class="text-gray-500 hover:text-gray-700">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <form id="loginForm">
+                <div class="mb-4">
+                    <label for="loginEmail" class="block text-sm font-medium text-gray-700 mb-1">邮箱</label>
+                    <input type="email" id="loginEmail" class="w-full px-4 py-2 rounded-md border border-gray-300 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition-colors" placeholder="请输入邮箱">
+                </div>
+                <div class="mb-4">
+                    <label for="loginPassword" class="block text-sm font-medium text-gray-700 mb-1">密码</label>
+                    <input type="password" id="loginPassword" class="w-full px-4 py-2 rounded-md border border-gray-300 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition-colors" placeholder="请输入密码">
+                </div>
+                <div class="mb-6 flex items-center justify-between">
+                    <div class="flex items-center">
+                        <input type="checkbox" id="rememberMe" class="h-4 w-4 text-primary focus:ring-primary/50 border-gray-300 rounded">
+                        <label for="rememberMe" class="ml-2 block text-sm text-gray-700">记住我</label>
+                    </div>
+                    <a href="#" class="text-sm text-primary hover:underline">忘记密码？</a>
+                </div>
+                <button type="submit" class="w-full px-4 py-3 rounded-md bg-primary text-white hover:bg-primary/90 transition-colors">
+                    登录
+                </button>
+            </form>
+            <div class="mt-4 text-center text-sm text-gray-500">
+                还没有账号？ <a href="#" id="switchToRegister" class="text-primary hover:underline">立即注册</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- 注册模态框 -->
+    <div id="registerModal" class="fixed inset-0 bg-black/50 z-50 flex items-center justify-center hidden">
+        <div class="bg-white rounded-xl w-full max-w-md p-6 transform transition-all">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="text-xl font-bold">注册</h3>
+                <button id="closeRegisterModal" class="text-gray-500 hover:text-gray-700">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <form id="registerForm">
+                <div class="mb-4">
+                    <label for="registerName" class="block text-sm font-medium text-gray-700 mb-1">用户名</label>
+                    <input type="text" id="registerName" class="w-full px-4 py-2 rounded-md border border-gray-300 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition-colors" placeholder="请输入用户名">
+                </div>
+                <div class="mb-4">
+                    <label for="registerEmail" class="block text-sm font-medium text-gray-700 mb-1">邮箱</label>
+                    <input type="email" id="registerEmail" class="w-full px-4 py-2 rounded-md border border-gray-300 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition-colors" placeholder="请输入邮箱">
+                </div>
+                <div class="mb-4">
+                    <label for="registerPassword" class="block text-sm font-medium text-gray-700 mb-1">密码</label>
+                    <input type="password" id="registerPassword" class="w-full px-4 py-2 rounded-md border border-gray-300 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition-colors" placeholder="请输入密码">
+                </div>
+                <div class="mb-6">
+                    <label for="registerConfirmPassword" class="block text-sm font-medium text-gray-700 mb-1">确认密码</label>
+                    <input type="password" id="registerConfirmPassword" class="w-full px-4 py-2 rounded-md border border-gray-300 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition-colors" placeholder="请再次输入密码">
+                </div>
+                <button type="submit" class="w-full px-4 py-3 rounded-md bg-primary text-white hover:bg-primary/90 transition-colors">
+                    注册
+                </button>
+            </form>
+            <div class="mt-4 text-center text-sm text-gray-500">
+                已有账号？ <a href="#" id="switchToLogin" class="text-primary hover:underline">立即登录</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- 返回顶部按钮 -->
+    <button id="backToTop" class="fixed bottom-8 right-8 w-12 h-12 rounded-full bg-primary text-white shadow-lg flex items-center justify-center opacity-0 invisible transition-all duration-300 z-40">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- JavaScript -->
+    <script>
+        // 导航栏滚动效果
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('navbar');
+            const backToTop = document.getElementById('backToTop');
+            
+            if (window.scrollY > 50) {
+                navbar.classList.add('py-2', 'shadow');
+                navbar.classList.remove('py-3', 'shadow-sm');
+            } else {
+                navbar.classList.add('py-3', 'shadow-sm');
+                navbar.classList.remove('py-2', 'shadow');
+            }
+            
+            // 返回顶部按钮显示/隐藏
+            if (window.scrollY > 300) {
+                backToTop.classList.remove('opacity-0', 'invisible');
+                backToTop.classList.add('opacity-100', 'visible');
+            } else {
+                backToTop.classList.add('opacity-0', 'invisible');
+                backToTop.classList.remove('opacity-100', 'visible');
+            }
+        });
+
+        // 移动端菜单
+        const menuBtn = document.getElementById('menuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        
+        menuBtn.addEventListener('click', function() {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // 平滑滚动
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                    
+                    // 关闭移动端菜单
+                    mobileMenu.classList.add('hidden');
+                }
+            });
+        });
+
+        // 返回顶部
+        document.getElementById('backToTop').addEventListener('click', function() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // 登录/注册模态框
+        const loginBtn = document.getElementById('loginBtn');
+        const mobileLoginBtn = document.getElementById('mobileLoginBtn');
+        const registerBtn = document.getElementById('registerBtn');
+        const mobileRegisterBtn = document.getElementById('mobileRegisterBtn');
+        const loginModal = document.getElementById('loginModal');
+        const registerModal = document.getElementById('registerModal');
+        const closeLoginModal = document.getElementById('closeLoginModal');
+        const closeRegisterModal = document.getElementById('closeRegisterModal');
+        const switchToRegister = document.getElementById('switchToRegister');
+        const switchToLogin = document.getElementById('switchToLogin');
+
+        // 打开登录模态框
+        function openLoginModal() {
+            loginModal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        loginBtn.addEventListener('click', openLoginModal);
+        mobileLoginBtn.addEventListener('click', openLoginModal);
+
+        // 打开注册模态框
+        function openRegisterModal() {
+            registerModal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        registerBtn.addEventListener('click', openRegisterModal);
+        mobileRegisterBtn.addEventListener('click', openRegisterModal);
+
+        // 关闭登录模态框
+        function closeLoginModalFunc() {
+            loginModal.classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+
+        closeLoginModal.addEventListener('click', closeLoginModalFunc);
+        loginModal.addEventListener('click', function(e) {
+            if (e.target === loginModal) {
+                closeLoginModalFunc();
+            }
+        });
+
+        // 关闭注册模态框
+        function closeRegisterModalFunc() {
+            registerModal.classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+
+        closeRegisterModal.addEventListener('click', closeRegisterModalFunc);
+        registerModal.addEventListener('click', function(e) {
+            if (e.target === registerModal) {
+                closeRegisterModalFunc();
+            }
+        });
+
+        // 切换到注册
+        switchToRegister.addEventListener('click', function(e) {
+            e.preventDefault();
+            closeLoginModalFunc();
+            openRegisterModal();
+        });
+
+        // 切换到登录
+        switchToLogin.addEventListener('click', function(e) {
+            e.preventDefault();
+            closeRegisterModalFunc();
+            openLoginModal();
+        });
+
+        // 表单提交（模拟）
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            // 这里可以添加实际的登录逻辑
+            alert('登录成功！');
+            closeLoginModalFunc();
+        });
+
+        document.getElementById('registerForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            // 这里可以添加实际的注册逻辑
+            alert('注册成功！');
+            closeRegisterModalFunc();
+        });
+
+        // 评论提交
+        document.getElementById('submitComment').addEventListener('click', function() {
+            const commentInput = document.getElementById('commentInput');
+            const commentCount = document.getElementById('commentCount');
+            const commentList = document.getElementById('commentList');
+            
+            const commentText = commentInput.value.trim();
+            if (!commentText) {
+                alert('请输入评论内容');
+                return;
+            }
+            
+            // 模拟提交评论
+            const now = new Date();
+            const dateStr = now.getFullYear() + '-' + 
+                           String(now.getMonth() + 1).padStart(2, '0') + '-' + 
+                           String(now.getDate()).padStart(2, '0') + ' ' +
+                           String(now.getHours()).padStart(2, '0') + ':' +
+                           String(now.getMinutes()).padStart(2, '0');
+            
+            const commentItem = document.createElement('div');
+            commentItem.className = 'bg-white rounded-xl p-6 shadow-sm';
+            commentItem.innerHTML = `
+                <div class="flex items-center mb-3">
+                    <div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center mr-3">
+                        <i class="fas fa-user text-primary"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-bold">访客</h4>
+                        <p class="text-sm text-gray-500">${dateStr}</p>
+                    </div>
+                </div>
+                <p class="text-gray-700">${commentText}</p>
+                <div class="mt-3 flex items-center text-sm text-gray-500">
+                    <button class="flex items-center hover:text-primary transition-colors">
+                        <i class="fas fa-thumbs-up mr-1"></i>
+                        <span>点赞 (0)</span>
+                    </button>
+                    <span class="mx-3">•</span>
+                    <button class="flex items-center hover:text-primary transition-colors">
+                        <i class="fas fa-reply mr-1"></i>
+                        <span>回复</span>
+                    </button>
+                </div>
+            `;
+            
+            commentList.insertBefore(commentItem, commentList.firstChild);
+            
+            // 清空输入框
+            commentInput.value = '';
+            
+            // 更新评论计数
+            const currentCount = parseInt(commentCount.querySelector('span').textContent);
+            if (currentCount > 0) {
+                commentCount.innerHTML = `你还可以发表 <span class="text-primary font-medium">${currentCount - 1}</span> 条评论`;
+            } else {
+                commentCount.innerHTML = `<span class="text-red-500 font-medium">你已达到评论上限</span>`;
+                document.getElementById('submitComment').disabled = true;
+                document.getElementById('submitComment').classList.add('bg-gray-300', 'cursor-not-allowed');
+                document.getElementById('submitComment').classList.remove('bg-primary', 'hover:bg-primary/90');
+            }
+        });
+
+        // 复制Notion链接
+        document.getElementById('copyNotionLink').addEventListener('click', function() {
+            const notionLink = 'https://notion.so'; // 这里可以替换为实际的Notion链接
+            navigator.clipboard.writeText(notionLink).then(function() {
+                alert('Notion链接已复制到剪贴板');
+            }).catch(function(err) {
+                alert('复制失败，请手动复制链接：' + notionLink);
+            });
+        });
+
+        // 工具标签切换
+        const toolTags = document.querySelectorAll('.tool-tag');
+        toolTags.forEach(tag => {
+            tag.addEventListener('click', function() {
+                // 移除所有标签的active类
+                toolTags.forEach(t => t.classList.remove('active', 'bg-primary', 'text-white'));
+                toolTags.forEach(t => t.classList.add('bg-white', 'hover:bg-gray-100'));
+                
+                // 添加当前标签的active类
+                this.classList.add('active', 'bg-primary', 'text-white');
+                this.classList.remove('bg-white', 'hover:bg-gray-100');
+                
+                // 这里可以添加工具筛选逻辑
+                // 比如根据标签筛选工具卡片
+            });
+        });
+    </script>
+</body>
+</html>
